@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"name": "Bank-App",
+			"path": "../Bank-App"
+		}
+	],
+	"settings": {}
+}
