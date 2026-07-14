@@ -24,7 +24,7 @@ def main():
     while True:
         # Menu for users to log in/ create account
         option = start_menu()
-        return False
+        break
 
 
     accounts = {}
