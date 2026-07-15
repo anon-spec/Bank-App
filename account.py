@@ -7,12 +7,13 @@ class account:
     balance = Remaining Balance in account
     transaction_history = Account's Transaction History
     '''
-    def __init__(self, customer_id,  balance=0.00):
+    def __init__(self, customer_id, balance=0.00, owner_name=None, account_number=None, transaction_history=None):
         full_uuid = uuid.uuid4().hex
-        self.customer_id = customer_id
-        self._account_number = full_uuid[:10]
+        self._customer_id = customer_id
+        self._account_number = account_number if account_number else full_uuid[:10]
         self._balance = float(balance)
-        self.__transaction_history = []
+        self._owner_name = owner_name
+        self.__transaction_history = list(transaction_history) if transaction_history else []
         
     
     # Encapsulation should be applied
@@ -27,7 +28,15 @@ class account:
     
     @property
     def customer_id(self):
-        return self.customer_id
+        return self._customer_id
+
+    @property
+    def owner_name(self):
+        return self._owner_name
+
+    @property
+    def transaction_history(self):
+        return self.__transaction_history
     
     
     # Setter for balance
@@ -36,9 +45,12 @@ class account:
         self._balance = float(value)
 
     
+
+    
     # View account details, such as account id and balance
     def view_account(self):
-        return f"\nAccount: {self.account_number}\nOwner: {self.name}\nRemaining Balance: {self.balance}"
+        owner = self.owner_name if self.owner_name else self.customer_id
+        return f"\nAccount: {self.account_number}\nOwner: {owner}\nRemaining Balance: {self.balance}"
 
     # Deposit money onto Checking/Saving account
     def deposit(self, amount):
@@ -97,10 +109,44 @@ class account:
                 f"Timestamp: [{transaction['timestamp']}] - "
                 f"Transaction Type: [{transaction['type']}] - "
                 f"Amount: $[{transaction['amount']}] - "
-                f"Balance: [{transaction['current_balance']}]"
+                f"Balance: [{transaction['current_balance']}]\n"
             )
         
         return statement
+
+    def to_dict(self):
+        return {
+            "account_type": self.__class__.__name__,
+            "account_number": self.account_number,
+            "customer_id": self.customer_id,
+            "owner_name": self.owner_name,
+            "balance": self.balance,
+            "transaction_history": [
+                {
+                    **transaction,
+                    "timestamp": transaction["timestamp"].isoformat() if hasattr(transaction["timestamp"], "isoformat") else transaction["timestamp"],
+                }
+                for transaction in self.transaction_history
+            ],
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        transaction_history = []
+        for transaction in data.get("transaction_history", []):
+            record = dict(transaction)
+            timestamp = record.get("timestamp")
+            if isinstance(timestamp, str):
+                record["timestamp"] = datetime.datetime.fromisoformat(timestamp)
+            transaction_history.append(record)
+
+        return cls(
+            customer_id=data["customer_id"],
+            balance=data.get("balance", 0.0),
+            owner_name=data.get("owner_name"),
+            account_number=data.get("account_number"),
+            transaction_history=transaction_history,
+        )
 
     
 
@@ -109,8 +155,10 @@ class checking(account):
     minimum_balance=1500
     monthly_fee=15.00
 
-    def __init__(self, customer_id, balance=0.00):
-        super().__init__(customer_id,  balance)
+    def __init__(self, customer_id, balance=0.00, owner_name=None, account_number=None, transaction_history=None):
+        super().__init__(customer_id, balance, owner_name, account_number, transaction_history)
+        
+
 
     # Do this later once db has been created
     # If minimum account balance is not met, charges monthly fee on the first of every month (based in UTC)
@@ -123,15 +171,16 @@ class checking(account):
         
         return "\nMinimum balance met, no fee applied"
 
+
 # subclass to parent class, initializes savings account (Inheritence)
 class savings(account):
     APY = 0.04
-    def __init__(self, customer_id, balance=0.00):
-        super().__init__(customer_id, balance)
+    def __init__(self, customer_id, balance=0.00, owner_name=None, account_number=None, transaction_history=None):
+        super().__init__(customer_id, balance, owner_name, account_number, transaction_history)
 
     # do this later 
     # Adds accrued interest onto savings account, (daily? annually?)
-    def interest():
+    def interest(self):
         pass
 
 
