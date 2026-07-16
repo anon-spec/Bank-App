@@ -1,0 +1,82 @@
+{
+  "customers": [
+    {
+      "customer_id": "d7fa2a64b8",
+      "email": "alshalsh@",
+      "legal_name": "Isaac",
+      "password_hash": "$2b$12$5uB3ceVV8yyzFtczocgEBemCINZZZh4uRSKA5/eNbnVFEBAAIw2.i"
+    },
+    {
+      "customer_id": "3f9e06ceca",
+      "email": "bobsd@",
+      "legal_name": "Bob",
+      "password_hash": "$2b$12$ILIl5gz/2TY31plWUK1WoOxXcPPr.VgqAKF.BHg4Wy0EUUB/9y7.W"
+    },
+    {
+      "customer_id": "5906ba4bda",
+      "email": "asdgkjasdsdg@",
+      "legal_name": "ajsgakdhgsa",
+      "password_hash": "$2b$12$.Xcwc0o.iARzgv7wM27Xs.0GISzaWF7Y4a9.y4uxfONMemD/spWWm"
+    },
+    {
+      "customer_id": "d9ced99ac7",
+      "email": "iasaljshjk@ajhsdjksdh.com",
+      "legal_name": "isaac",
+      "password_hash": "$2b$12$xRjyac93H84rHji31N/T1uzOK1izkl63nRLfTkxkGa3Wd.tskYeZy"
+    },
+    {
+      "customer_id": "b60cde3872",
+      "email": "etsting@",
+      "legal_name": "Testing",
+      "password_hash": "$2b$12$gjdD.HqPGQvXDVvzDQdHAexahCbVZp9rCfN/gxKVMtU7YW8uodD2i"
+    },
+    {
+      "customer_id": "222a519227",
+      "email": "jashkjashdjlkshadjklhsdjklhsadlkhsdlkjh@jhajsh",
+      "legal_name": "ahsksh",
+      "password_hash": "$2b$12$yUAN.3Z/gBAnE5rnd0ksfOFo4quqpvu5WGvnCu7ajPhQbFYWpUZrm"
+    }
+  ],
+  "accounts": [
+    {
+      "account_type": "checking",
+      "account_number": "717976406d",
+      "customer_id": "d7fa2a64b8",
+      "owner_name": "Isaac",
+      "balance": 10.0,
+      "transaction_history": []
+    },
+    {
+      "account_type": "savings",
+      "account_number": "5fbf13bcf4",
+      "customer_id": "3f9e06ceca",
+      "owner_name": "Bob",
+      "balance": 1000.0,
+      "transaction_history": []
+    },
+    {
+      "account_type": "checking",
+      "account_number": "97947482c9",
+      "customer_id": "5906ba4bda",
+      "owner_name": "ajsgakdhgsa",
+      "balance": 10.0,
+      "transaction_history": []
+    },
+    {
+      "account_type": "checking",
+      "account_number": "d252f2d9db",
+      "customer_id": "d9ced99ac7",
+      "owner_name": "isaac",
+      "balance": 10.0,
+      "transaction_history": []
+    },
+    {
+      "account_type": "checking",
+      "account_number": "3a503d991e",
+      "customer_id": "222a519227",
+      "owner_name": "ahsksh",
+      "balance": 10.0,
+      "transaction_history": []
+    }
+  ]
+}
